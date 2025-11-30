@@ -1,28 +1,9 @@
 name: Framework Java Compile
 
-on:
-  push:
-    branches:
-      - 'main'
-      - '[0-9]+.[0-9]+.x'  # 匹配 x.x.x 格式且最后一位为 x（如 1.2.x、22.1.x）
-    paths:
-    - 'framework/**'
-    - '!framework/python/**'
-    - '!framework/elsa/**'
-    - 'examples/**'
-  pull_request:
-    branches:
-      - 'main'
-      - '[0-9]+.[0-9]+.x'
-    paths:
-      - 'framework/**'
-      - '!framework/python/**'
-      - '!framework/elsa/**'
-      - 'examples/**'
-
+on: push
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Set up JDK 17
